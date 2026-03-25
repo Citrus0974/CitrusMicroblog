@@ -86,9 +86,13 @@
             <h1 class="footertext">Что-то написать мне</h1>
             <form asp-action="Index" method="POST" class="flex" style="flex-direction: column;">
                 <input asp-for="message.Name" type="text" autocomplete="name" required pattern="[а-яА-Я]{3,20}" placeholder="Имя*">
-                <input asp-for="message.Contact" type="text" required placeholder="Контакты для обратной связи">
-                <textarea asp-for="message.MessageText" required rows="7px" cols="35px" placeholder="Текст сообщения"></textarea>
+                <input asp-for="message.Contact" type="text" required placeholder="Контакты для обратной связи*">
+                <textarea asp-for="message.MessageText" required rows="7px" cols="35px" placeholder="Текст сообщения*"></textarea>
                 <input type="submit">
+            </form>
+            <form asp-action="Delete" method="delete" class="flex" style="flex-direction: column;">
+                <button class="btn btn-primary" type="submit">Remove Last Message</button>
             </form>
         </div>
     </div>
+</div>

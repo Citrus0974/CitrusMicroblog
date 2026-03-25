@@ -7,7 +7,7 @@ namespace CitrusMicroblog.Models
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options){}
 
-        public DbSet<NewsTopic> topics { get; set; }
-        public DbSet<FormMessage> messages { get; set; }
+        public DbSet<NewsTopic> Topics { get; set; }
+        public DbSet<FormMessage> Messages { get; set; }
     }
 }

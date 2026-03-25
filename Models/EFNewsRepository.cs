@@ -9,14 +9,14 @@ namespace CitrusMicroblog.Models
         {
             this.context = ctx;
         }
-        public IEnumerable<NewsTopic> NewsTopics => context.topics;
+        public IEnumerable<NewsTopic> NewsTopics => context.Topics;
 
         public NewsTopic DeleteTopic(int topicID)
         {
-            NewsTopic dbEntry = context.topics.FirstOrDefault(t => t.NewsTopicID == topicID);
+            NewsTopic dbEntry = context.Topics.FirstOrDefault(t => t.NewsTopicID == topicID);
             if (dbEntry != null)
             {
-                context.topics.Remove(dbEntry);
+                context.Topics.Remove(dbEntry);
                 context.SaveChanges();
             }
             return dbEntry;
@@ -26,11 +26,11 @@ namespace CitrusMicroblog.Models
         {
             if(topic.NewsTopicID == 0)
             {
-                context.topics.Add(topic);
+                context.Topics.Add(topic);
             }
             else
             {
-                NewsTopic dbEntry = context.topics.FirstOrDefault(t => t.NewsTopicID == topic.NewsTopicID);
+                NewsTopic dbEntry = context.Topics.FirstOrDefault(t => t.NewsTopicID == topic.NewsTopicID);
                 if(dbEntry != null)
                 {
                     dbEntry.TopicText = topic.TopicText;

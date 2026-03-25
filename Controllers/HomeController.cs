@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CitrusMicroblog.Controllers
 {
+
     public class HomeController : Controller
     {
         private readonly INewsRepository _repository;
@@ -12,8 +13,8 @@ namespace CitrusMicroblog.Controllers
 
         public HomeController(INewsRepository repository, IFormMessageRepository repo2)
         {
-            _repository = repository;
-            _repository2 = repo2;
+            _repository = repository; // news
+            _repository2 = repo2; //    messages
         }
 
         [HttpGet]
@@ -50,6 +51,27 @@ namespace CitrusMicroblog.Controllers
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
 
-        
+        //[HttpDelete]
+        //public IActionResult DeleteLastMessage()
+        //{
+        //    bool isDeleted = _repository2.DeleteLastMessage();
+        //    if (isDeleted) return StatusCode(200);
+        //    else return StatusCode(404);
+        //}
+
+        //[HttpGet]
+        //public IActionResult LastMessage()
+        //{
+        //    return Json(_repository2.GetLastMessage());
+        //    //return RedirectToAction("Index");
+        //}
+
+        //[HttpGet]
+        //public IActionResult GetMessage(int id)
+        //{
+        //    FormMessage message = _repository2.GetMessage(id);
+        //    if (message == null) return StatusCode(404);
+        //    return Json(_repository2.GetMessage(id));
+        //}
     }
 }

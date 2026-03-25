@@ -9,9 +9,9 @@
 
             context.Database.EnsureCreated();
 
-            if (!context.topics.Any())
+            if (!context.Topics.Any())
             {
-                context.topics.AddRange(
+                context.Topics.AddRange(
                     new NewsTopic
                     {
                         TopicText = @"Plants vs Zombies: Replanted - эти полтора не самых желанных видео побили все рекорды по просмотрам. Несмотря на это, я хочу продолжать работать над техническими видео, ну или по крайней мере над видео по PvZ: BfN и PvZ: GW2. Так что стоит посмотреть плейлист по BfN!",
@@ -35,9 +35,9 @@
                     });
                 context.SaveChanges();
             }
-            if (!context.messages.Any())
+            if (!context.Messages.Any())
             {
-                context.messages.Add(new FormMessage { Name = "test", Contact = "test", MessageText  = "test text" });
+                context.Messages.Add(new FormMessage { Name = "test", Contact = "test", MessageText  = "test text" });
                 context.SaveChanges();
             }
         }
